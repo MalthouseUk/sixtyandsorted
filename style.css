@@ -27,8 +27,8 @@ svg{display:block;max-width:100%;height:auto}
 .brand svg{width:40px}
 .top nav{display:flex;gap:4px 18px;align-items:center}
 .top nav a{min-height:44px;display:flex;align-items:center}
-button{font:700 1rem/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:8px 16px;border:3px solid var(--navy);border-radius:8px;background:var(--must);color:var(--navy);cursor:pointer}
-button:hover{background:var(--paper)}
+button,.btn{font:700 1rem/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:8px 16px;border:3px solid var(--navy);border-radius:8px;background:var(--must);color:var(--navy);cursor:pointer}
+.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--paper)}button:hover,.btn:hover{background:var(--paper)}.btn:hover{text-decoration:underline}
 /* cover */
 .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center;grid-template-areas:"a h" "p h";row-gap:0}
 .cover>div{grid-area:a;align-self:end}.cover .parts{grid-area:p;align-self:start}.house{grid-area:h}.cover h2{color:var(--terr);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4em}.cover p{margin:0}
@@ -93,7 +93,8 @@ dl{margin:0}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16
 .ticks input:checked::after{content:"";position:absolute;left:7px;top:1px;width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(42deg)}
 .ln{display:flex;align-items:flex-end;gap:12px;min-height:46px}.ln::after{content:"";flex:1 0 34%;border-bottom:3px dotted var(--navy);margin-bottom:6px}
 .sheet table{width:100%;border-collapse:collapse}.sheet td{border-bottom:2px solid var(--navy);padding:8px 6px;vertical-align:middle}.sheet td:first-child{width:92px}.sheet td:last-child{text-align:right}
-.print{margin-top:16px}
+.print{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+.must .print button{background:var(--navy);color:var(--cream)}.must .print button:hover{background:var(--teal);color:#fff}
 .note{font-size:.95rem;margin-top:12px}
 .next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px}.next a{font-weight:700;min-height:44px;display:flex;align-items:center}
 footer p{font-size:.95rem}
@@ -109,7 +110,9 @@ footer p{font-size:.95rem}
  @page{size:A4;margin:12mm}
  :root,:root.big{font-size:12pt}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .top,main~*,.print{display:none!important}body{background:#fff}.ln{min-height:34px}.sheet h3{margin:.8em 0 .2em}.sheet>div{padding:14px 20px}
+ .top,main~*,.print{display:none!important}body{background:#fff}.ln{min-height:33px}.sheet h3{margin:.7em 0 .1em}.only .body section{margin:0}.only .band{padding:0}.sheet>div{padding:14px 20px}
+ .sheet::after{content:"More free guides at sixtyandsorted.com";display:block;border-top:3px solid var(--navy);padding:8px 20px 6px;font:700 .95rem/1.3 "Courier Prime",monospace}
+ .band,.sheet,.sheet>header,.box,.sheet .tip,.sheet .warn{background:#fff;color:var(--navy)}.sheet>header{border-bottom:3px solid var(--navy)}.sheet .tip,.sheet .warn{border:3px solid var(--navy)}
  .band{padding:10px 0}
  .only .view>:not(.pg),.only .pg section:not(.shs),.only .shs>h2,.only .shs>p{display:none}
  .steps>li,.box,.warn,.sym>div,.ln,.ticks li{break-inside:avoid}

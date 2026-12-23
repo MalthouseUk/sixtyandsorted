@@ -28,7 +28,14 @@ const size=document.getElementById('size');
 const big=v=>{root.classList.toggle('big',v);size.setAttribute('aria-pressed',v);size.textContent=v?'Smaller text':'Bigger text'};
 big(store.get('big')==='1');
 size.addEventListener('click',()=>{const v=!root.classList.contains('big');big(v);store.set('big',v?'1':'0')});
-// print buttons: only where the browser allows printing (not inside a preview frame)
-if(self===top)$$('.shs').forEach(s=>{const b=document.createElement('button');b.className='print';b.id='print-'+s.id;b.textContent='Print this sheet';b.addEventListener('click',()=>{root.classList.add('only');print()});s.append(b)});
+// print and save buttons, at the top of each guide and under its sheet (live site only, not in a preview frame)
+if(self===top)$$('.view').forEach(v=>{
+ const sh=v.querySelector('.shs');if(!sh)return;
+ [v.querySelector('.gh>div'),sh].forEach((box,i)=>{
+  const d=document.createElement('div'),b=document.createElement('button'),a=document.createElement('a');
+  d.className='print';b.id='print-'+sh.id+(i?'':'-top');b.textContent='Print the one-page sheet';
+  b.addEventListener('click',()=>{root.classList.add('only');print()});
+  a.className='btn';a.href='/sheets/'+v.id.slice(2)+'.pdf';a.textContent='Save it as a PDF';
+  d.append(b,a);box.append(d)})});
 addEventListener('afterprint',()=>root.classList.remove('only'));
 }
