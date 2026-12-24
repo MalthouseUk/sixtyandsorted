@@ -67,7 +67,7 @@ if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forE
  const [play,pause,stop]=$$('div:not(.speed) button',bar),speeds=$$('.speed button',bar),say=t=>bar.querySelector('p').textContent=t;
  // phone numbers are read digit by digit, and 3am as "3 AM"
  const digits=n=>n.split(' ').map(g=>g.split('').join(' ')).join(', ');
- const plain=t=>t.replace(/\s+/g,' ').trim().replace(/\+(44(?: \d{2,4}){2,3})\b/g,(m,a)=>'plus '+digits(a)).replace(/\b0\d{2,4}(?: \d{2,4}){1,2}\b/g,digits).replace(/(^|[^£\d.,])(7726|159|999|10[15]|11[129])(?![\d%]|[.,]\d)/g,(m,a,n)=>a+digits(n)).replace(/(\d)(am|pm)\b/g,(m,a,b)=>a+' '+b.toUpperCase());
+ const plain=t=>t.replace(/\s+/g,' ').trim().replace(/\+(44(?: \d{2,4}){2,3})\b/g,(m,a)=>'plus '+digits(a)).replace(/\b0\d{2,4}(?: \d{2,4}){1,2}\b/g,digits).replace(/(^|[^£\d.,])(7726|85095|159|999|10[15]|11[129])(?![\d%]|[.,]\d)/g,(m,a,n)=>a+digits(n)).replace(/(\d)(am|pm)\b/g,(m,a,b)=>a+' '+b.toUpperCase());
  const script=()=>{
   const B='h1,h2,h3,p,li,dt,dd,.tip,.lead',out=[];
   $$('.gh h1,.gh .lead,.gh .eff>span:last-child,.body>section:not(.shs):not(.src):not(.aloud) :is('+B+')',v).forEach(e=>{
