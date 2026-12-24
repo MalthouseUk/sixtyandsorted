@@ -29,21 +29,19 @@ svg{display:block;max-width:100%;height:auto}
 .top nav a{min-height:44px;display:flex;align-items:center}
 button,.btn{font:700 1rem/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:8px 16px;border:3px solid var(--navy);border-radius:8px;background:var(--must);color:var(--navy);cursor:pointer}
 .btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--paper)}button:hover,.btn:hover{background:var(--paper)}.btn:hover{text-decoration:underline}
-/* cover */
-.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center;grid-template-areas:"a h" "p h";row-gap:0}
-.cover>div{grid-area:a;align-self:end}.cover .parts{grid-area:p;align-self:start}.house{grid-area:h;width:88%;justify-self:center}.cover h2{color:var(--terr);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4em}.cover p{margin:0}
+/* contents page */
+.cover h2{color:var(--terr);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4em}.cover>div:first-child p{margin:0}.cover .ct{margin-top:1em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:14px}
+.tiles a{display:flex;flex-direction:column;text-decoration:none;background:var(--paper);border:4px solid var(--navy);border-radius:10px;overflow:hidden}.tiles .mono{background:var(--navy);color:var(--cream);padding:7px 12px 4px;font-size:.92rem}
+.tiles svg{display:block;width:100%;border-bottom:4px solid var(--navy)}.tt{padding:12px 13px 13px}.tt b{display:block;font:1.35rem/1.1 "Archivo Black","Arial Black",sans-serif}.tiles a:hover b{text-decoration:underline}.tt span{display:block;line-height:1.3;margin:6px 0 8px}.tt em{font-style:normal;font-weight:700;color:var(--teal)}.tt .soon{color:var(--terr)}
+.secs section{scroll-margin-top:16px}.secs .wide{grid-column:1/-1}.guides .cards{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:22px}.guides .tip{padding:16px 20px;margin:0}.guides .tip a{display:inline;border:0;border-radius:0;background:none;overflow:visible;text-decoration:underline}
 .title{padding-block:clamp(14px,2.4vw,30px) clamp(16px,2.8vw,34px);text-align:center;border-top:2px solid #F7EFDC33}
 .title h1{font-size:min(7.9vw,104px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .sub2{padding-block:9px;text-align:center;font-size:clamp(1rem,2.2vw,1.3rem);line-height:1.3}
 .sub{background:var(--terr);color:#fff;padding-block:9px 6px}.sub .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;font-size:clamp(1rem,2.2vw,1.35rem)}
 .grid{background:var(--paper) repeating-linear-gradient(0deg,#1F6F6B24 0 1px,transparent 1px 28px);background-image:repeating-linear-gradient(0deg,#1F6F6B24 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#1F6F6B24 0 1px,transparent 1px 28px)}
 .scale{list-style:none;margin:0;padding:0}.scale li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:10px}.navy .scale{background:var(--paper);color:var(--navy);border-radius:10px;padding:6px 18px 16px}.scale b{white-space:nowrap}
-.parts{list-style:none;margin:1.2rem 0 0;padding:0;border-top:3px solid var(--navy)}
-.parts a{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:center;padding:9px 4px;border-bottom:3px solid var(--navy);text-decoration:none}
-.parts a:hover{background:var(--cream)}.parts b{display:block;text-decoration:underline;text-underline-offset:.18em;line-height:1.25}
-.parts span span{font-size:.92rem;line-height:1.3;display:block}
 .dot{width:42px;height:42px;border-radius:50%;background:var(--terr);color:#fff;display:grid;place-items:center;font:1.15rem/1 "Archivo Black","Arial Black",sans-serif;flex:none}
-.house a{cursor:pointer}.house a:hover circle{fill:var(--navy)}
 /* how to use */
 .three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .three p{margin:0}
@@ -98,7 +96,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16
 .ticks input:checked::after{content:"";position:absolute;left:7px;top:1px;width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(42deg)}
 .ln{display:flex;align-items:flex-end;gap:12px;min-height:46px}.ln::after{content:"";flex:1 0 34%;border-bottom:3px dotted var(--navy);margin-bottom:6px}
 .sheet table{width:100%;border-collapse:collapse}.sheet td{border-bottom:2px solid var(--navy);padding:8px 6px;vertical-align:middle}.sheet td:first-child{width:92px}.sheet td:last-child{text-align:right}
-.guides section{display:flex;flex-direction:column;gap:14px}.guides section>h3{display:flex;align-items:center;gap:12px;margin:0}.guides section>a{flex:1}.guides h4{font:1.5rem/1.15 "Archivo Black","Arial Black",sans-serif;margin:0 0 .35em;text-wrap:balance}.guides a:hover h4{text-decoration:underline}
+.guides section{display:flex;flex-direction:column;gap:14px}.guides section>h3{display:flex;align-items:center;gap:12px;margin:0}.guides section>div{flex:1}.guides h4{font:1.5rem/1.15 "Archivo Black","Arial Black",sans-serif;margin:0 0 .35em;text-wrap:balance}.guides a:hover h4{text-decoration:underline}
 @media(max-width:760px){.guides section+section{margin-top:14px}}
 .guides .inc{margin-top:.7em;font-weight:700;color:var(--teal)}
 /* read aloud */
@@ -112,11 +110,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16
 .next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px}.next a{font-weight:700;min-height:44px;display:flex;align-items:center}
 footer p{font-size:.95rem}
 @media(max-width:760px){
- .cover,.gh{grid-template-columns:minmax(0,1fr)}
- .cover{grid-template-areas:"a" "h" "p"}.cover .parts{margin-top:1.4rem}
+ .gh{grid-template-columns:minmax(0,1fr)}
  .three,.guides,.sym{grid-template-columns:minmax(0,1fr)}
  .eyes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .house{max-width:457px}
 }
 @media(max-width:480px){.top nav{gap:4px 11px}.top nav a,.top nav button{font-size:.92rem}.top nav button{padding:8px 9px}.gh .eff{flex-wrap:wrap}.steps>li{padding-left:62px}.steps>li::before{width:46px;height:46px}dl div{grid-template-columns:minmax(0,1fr);gap:0}.sheet>div{padding:18px 16px}.sheet td:last-child{width:84px}}
 @media print{
