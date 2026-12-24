@@ -28,14 +28,35 @@ const size=document.getElementById('size');
 const big=v=>{root.classList.toggle('big',v);size.setAttribute('aria-pressed',v);size.textContent=v?'Smaller text':'Bigger text'};
 big(store.get('big')==='1');
 size.addEventListener('click',()=>{const v=!root.classList.contains('big');big(v);store.set('big',v?'1':'0')});
-// print and save buttons, at the top of each guide and under its sheet (live site only, not in a preview frame)
-if(self===top)$$('.view').forEach(v=>{
- const sh=v.querySelector('.shs');if(!sh)return;
+// visit counting (GoatCounter: no cookies). Runs on the live address only, and only once build.py has an account name
+const GOAT='',counting=()=>GOAT&&location.hostname==='sixtyandsorted.com'&&store.get('nocount')!=='1';
+const tally=what=>{if(counting()&&window.goatcounter&&goatcounter.count)goatcounter.count({path:what+'-'+location.pathname.replace(/\//g,''),title:what==='pdf'?'Saved the PDF':'Printed the sheet',event:true})};
+if(counting()){const t=document.createElement('script');t.async=true;t.src='https://gc.zgo.at/count.js';t.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;document.head.append(t)}
+const nc=document.getElementById('nocount');
+if(nc){const say=()=>{const off=store.get('nocount')==='1';nc.setAttribute('aria-pressed',off);nc.textContent=off?'Not counting you. Count my visits again':'Don’t count my visits'};say();nc.addEventListener('click',()=>{store.set('nocount',store.get('nocount')==='1'?'0':'1');say()})}
+// favourites: guide names kept on this device only
+const favs=()=>(store.get('favs')||'').split(',').filter(Boolean);
+const setFav=(g,on)=>{const l=favs().filter(x=>x!==g);if(on)l.push(g);store.set('favs',l.join(','));drawFavs();return favs().includes(g)===on};
+const drawFavs=()=>{const l=favs();document.getElementById('favn').textContent=l.length?`\u00a0(${l.length})`:'';
+ $$('.fv').forEach(e=>e.hidden=!l.includes(e.dataset.g));const n=document.getElementById('nofav');if(n)n.hidden=l.length>0;
+ $$('[data-fav]').forEach(b=>b.textContent=l.includes(b.dataset.fav)?'Remove from favourites':'Save to favourites')};
+$$('.fv button').forEach(b=>b.addEventListener('click',()=>{setFav(b.parentNode.dataset.g,false);b.closest('.view').querySelector('h1').focus()}));
+// buttons at the top of each guide and under its sheet. Print and PDF are for the live site only, not a preview frame
+$$('.view').forEach(v=>{
+ const sh=v.querySelector('.shs'),g=v.id.slice(2);if(!sh)return;
  [v.querySelector('.gh>div'),sh].forEach((box,i)=>{
-  const d=document.createElement('div'),b=document.createElement('button'),a=document.createElement('a');
-  d.className='print';b.id='print-'+sh.id+(i?'':'-top');b.textContent='Print the one-page sheet';
-  b.addEventListener('click',()=>{root.classList.add('only');print()});
-  a.className='btn';a.href='/sheets/'+v.id.slice(2)+'.pdf';a.textContent='Save it as a PDF';
-  d.append(b,a);box.append(d)})});
+  const d=document.createElement('div');d.className='print';
+  if(self===top){
+   const b=document.createElement('button'),a=document.createElement('a');
+   b.id='print-'+sh.id+(i?'':'-top');b.textContent='Print the one-page sheet';
+   b.addEventListener('click',()=>{tally('print');root.classList.add('only');print()});
+   a.className='btn';a.href='/sheets/'+g+'.pdf';a.textContent='Save it as a PDF';a.addEventListener('click',()=>tally('pdf'));
+   d.append(b,a)}
+  const f=document.createElement('button'),m=document.createElement('p');
+  f.className='f';f.dataset.fav=g;m.className='saved';m.setAttribute('role','status');
+  f.addEventListener('click',()=>{const on=!favs().includes(g),ok=setFav(g,on);
+   m.textContent=!ok?'Sorry, this browser won’t let us save favourites.':on?'Saved. Find it under Favourites at the top of any page.':'Removed from your favourites.'});
+  d.append(f,m);box.append(d)})});
+drawFavs();
 addEventListener('afterprint',()=>root.classList.remove('only'));
 }
