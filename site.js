@@ -56,7 +56,7 @@ $$('.view').forEach(v=>{
   f.className='f';f.dataset.fav=g;m.className='saved';m.setAttribute('role','status');
   f.addEventListener('click',()=>{const on=!favs().includes(g),ok=setFav(g,on);
    m.textContent=!ok?'Sorry, this browser won’t let us save favourites.':on?'Saved. Find it under Favourites at the top of any page.':'Removed from your favourites.'});
-  d.append(f,m);box.append(d)})});
+  d.append(f,m);const s=i&&box.querySelector('.sheet');s?s.before(d):box.append(d)})});
 drawFavs();
 // read aloud, using the voices built into the reader's own phone or computer. Left out where the browser has none
 if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forEach(v=>{
