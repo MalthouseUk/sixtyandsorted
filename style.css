@@ -30,8 +30,8 @@ svg{display:block;max-width:100%;height:auto}
 button,.btn{font:700 1rem/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:8px 16px;border:3px solid var(--navy);border-radius:8px;background:var(--must);color:var(--navy);cursor:pointer}
 .btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--paper)}button:hover,.btn:hover{background:var(--paper)}.btn:hover{text-decoration:underline}
 /* cover */
-.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center;grid-template-areas:"a h" "p h";grid-template-rows:auto 1fr;row-gap:0}
-.cover>div{grid-area:a;align-self:end}.cover .parts{grid-area:p;align-self:start}.house{grid-area:h;width:100%;max-width:470px;margin:auto}.cover h2{color:var(--terr);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4em}.cover p{margin:0}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,56px);align-items:center;grid-template-areas:"a h" "p h";row-gap:0}
+.cover>div{grid-area:a;align-self:end}.cover .parts{grid-area:p;align-self:start}.house{grid-area:h}.cover h2{color:var(--terr);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4em}.cover p{margin:0}
 .title{padding-block:clamp(14px,2.4vw,30px) clamp(16px,2.8vw,34px);text-align:center;border-top:2px solid #F7EFDC33}
 .title h1{font-size:min(7.9vw,104px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .sub2{padding-block:9px;text-align:center;font-size:clamp(1rem,2.2vw,1.3rem);line-height:1.3}
@@ -43,7 +43,7 @@ button,.btn{font:700 1rem/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-hei
 .parts a:hover{background:var(--cream)}.parts b{display:block;text-decoration:underline;text-underline-offset:.18em;line-height:1.25}
 .parts span span{font-size:.92rem;line-height:1.3;display:block}
 .dot{width:42px;height:42px;border-radius:50%;background:var(--terr);color:#fff;display:grid;place-items:center;font:1.15rem/1 "Archivo Black","Arial Black",sans-serif;flex:none}
-.house a{cursor:pointer}.house a:hover circle{fill:var(--must)}
+.house a{cursor:pointer}.house a:hover circle{fill:var(--navy)}
 /* how to use */
 .three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .three p{margin:0}
@@ -111,10 +111,10 @@ dl{margin:0}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16
 footer p{font-size:.95rem}
 @media(max-width:760px){
  .cover,.gh{grid-template-columns:minmax(0,1fr)}
- .cover{grid-template-areas:"a" "h" "p";grid-template-rows:none}.cover .parts{margin-top:1.4rem}
+ .cover{grid-template-areas:"a" "h" "p"}.cover .parts{margin-top:1.4rem}
  .three,.guides,.sym{grid-template-columns:minmax(0,1fr)}
  .eyes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .house{max-width:430px;margin-top:1rem}
+ .house{max-width:520px;margin:auto}
 }
 @media(max-width:480px){.top nav{gap:4px 11px}.top nav a,.top nav button{font-size:.92rem}.top nav button{padding:8px 9px}.gh .eff{flex-wrap:wrap}.steps>li{padding-left:62px}.steps>li::before{width:46px;height:46px}dl div{grid-template-columns:minmax(0,1fr);gap:0}.sheet>div{padding:18px 16px}.sheet td:last-child{width:84px}}
 @media print{
