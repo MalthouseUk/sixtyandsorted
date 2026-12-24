@@ -98,6 +98,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16
 .ticks input:checked::after{content:"";position:absolute;left:7px;top:1px;width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(42deg)}
 .ln{display:flex;align-items:flex-end;gap:12px;min-height:46px}.ln::after{content:"";flex:1 0 34%;border-bottom:3px dotted var(--navy);margin-bottom:6px}
 .sheet table{width:100%;border-collapse:collapse}.sheet td{border-bottom:2px solid var(--navy);padding:8px 6px;vertical-align:middle}.sheet td:first-child{width:92px}.sheet td:last-child{text-align:right}
+.guides .inc{margin-top:.7em;font-weight:700;color:var(--teal)}
 .print{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
 .must .print button:not(.f){background:var(--navy);color:var(--cream)}.must .print button:not(.f):hover{background:var(--teal);color:#fff}.must .print .f{background:var(--paper)}
 .note{font-size:.95rem;margin-top:12px}
