@@ -30,7 +30,7 @@ big(store.get('big')==='1');
 size.addEventListener('click',()=>{const v=!root.classList.contains('big');big(v);store.set('big',v?'1':'0')});
 // visit counting (GoatCounter: no cookies). Runs on the live address only, and only once build.py has an account name
 const GOAT='sixtyandsorted',counting=()=>GOAT&&location.hostname==='sixtyandsorted.com'&&store.get('nocount')!=='1';
-const tally=what=>{if(counting()&&window.goatcounter&&goatcounter.count)goatcounter.count({path:what+'-'+location.pathname.replace(/\//g,''),title:what==='pdf'?'Saved the PDF':'Printed the sheet',event:true})};
+const tally=what=>{if(counting()&&window.goatcounter&&goatcounter.count)goatcounter.count({path:what+'-'+location.pathname.replace(/\//g,''),title:{pdf:'Saved the PDF',print:'Printed the sheet',listen:'Listened to the guide'}[what],event:true})};
 if(counting()){const t=document.createElement('script');t.async=true;t.src='https://gc.zgo.at/count.js';t.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;document.head.append(t)}
 const nc=document.getElementById('nocount');
 if(nc){const say=()=>{const off=store.get('nocount')==='1';nc.setAttribute('aria-pressed',off);nc.textContent=off?'Not counting you. Count my visits again':'Don’t count my visits'};say();nc.addEventListener('click',()=>{store.set('nocount',store.get('nocount')==='1'?'0':'1');say()})}
@@ -58,6 +58,49 @@ $$('.view').forEach(v=>{
    m.textContent=!ok?'Sorry, this browser won’t let us save favourites.':on?'Saved. Find it under Favourites at the top of any page.':'Removed from your favourites.'});
   d.append(f,m);box.append(d)})});
 drawFavs();
+// read aloud, using the voices built into the reader's own phone or computer. Left out where the browser has none
+if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forEach(v=>{
+ if(!v.querySelector('.shs'))return;
+ const S=speechSynthesis,bar=document.createElement('section');bar.className='aloud';
+ bar.innerHTML='<h2>Read this guide aloud</h2><div><button type="button">Play</button><button type="button">Pause</button><button type="button">Stop</button></div><div class="speed" role="group" aria-label="Reading speed"><b>Speed</b><button type="button" data-r=".75">Slower</button><button type="button" data-r=".9">Steady</button><button type="button" data-r="1.1">Faster</button></div><p role="status"></p>';
+ v.querySelector('.body').prepend(bar);
+ const [play,pause,stop]=$$('div:not(.speed) button',bar),speeds=$$('.speed button',bar),say=t=>bar.querySelector('p').textContent=t;
+ // phone numbers are read digit by digit, and 3am as "3 AM"
+ const digits=n=>n.split(' ').map(g=>g.split('').join(' ')).join(', ');
+ const plain=t=>t.replace(/\s+/g,' ').trim().replace(/\b0\d{2,4}(?: \d{2,4}){1,2}\b/g,digits).replace(/(^|[^£\d.,])(7726|159|999|10[15]|11[129])(?![\d%]|[.,]\d)/g,(m,a,n)=>a+digits(n)).replace(/(\d)(am|pm)\b/g,(m,a,b)=>a+' '+b.toUpperCase());
+ const script=()=>{
+  const B='h1,h2,h3,p,li,.tip,.lead',out=[];
+  $$('.gh h1,.gh .lead,.gh .eff>span:last-child,.body>section:not(.shs):not(.src):not(.aloud) :is('+B+')',v).forEach(e=>{
+   if(e.querySelector(B)||e.closest('.toc,.next,.print'))return;
+   const c=e.cloneNode(true);$$('br',c).forEach(b=>b.replaceWith(' '));
+   const li=/^H[23]$/.test(e.tagName)&&e.parentNode.matches('.steps>li')?e.parentNode:null;
+   const t=(li?[...li.parentNode.children].indexOf(li)+1+'. ':'')+plain(c.textContent);
+   t.replace(/([a-z\d%)][.!?][”’)]?) /gi,'$1\n').split('\n').forEach((x,i,l)=>/^\d+\.$/.test(x)?l[i+1]=x+' '+l[i+1]:x&&out.push(x))});
+  return out.concat('That’s the end of the guide. There’s a one-page sheet to print or save at the bottom of the page.')};
+ const voice=()=>{const l=S.getVoices().filter(x=>/^en[-_]GB/i.test(x.lang)&&!/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(x.name));
+  return l.find(x=>x.default)||l.find(x=>/natural|premium|enhanced/i.test(x.name))||l.find(x=>x.localService)||l[0]};
+ // One sentence at a time: long passages get cut off in some browsers, and pausing is unreliable on Android,
+ // so Pause stops the voice and Play starts again from the same sentence.
+ let lines=[],at=0,run=0,on=false,rate=.9,keep,slow;
+ const halt=()=>{run++;on=false;clearTimeout(slow);S.cancel()};
+ const fail=()=>{halt();say('This browser can’t read aloud. Open the page in Safari or Chrome and try again.')};
+ const next=()=>{
+  if(at>=lines.length){halt();at=0;play.textContent='Play';return say('Finished.')}
+  const me=run,u=keep=new SpeechSynthesisUtterance(lines[at]),w=voice();
+  u.lang='en-GB';if(w)u.voice=w;u.rate=rate;
+  u.onstart=()=>{if(me===run)clearTimeout(slow)};
+  u.onend=()=>{if(me===run){clearTimeout(slow);at++;next()}};
+  u.onerror=()=>{if(me===run)fail()};
+  clearTimeout(slow);slow=setTimeout(()=>{if(me===run)fail()},6000);
+  S.speak(u)};
+ const go=()=>{halt();on=true;say('Reading aloud.');next()};
+ play.addEventListener('click',()=>{if(on)return;if(!at){lines=script();tally('listen')}play.textContent='Play';go()});
+ pause.addEventListener('click',()=>{if(!on)return;halt();play.textContent='Carry on';say('Paused.')});
+ stop.addEventListener('click',()=>{const was=on||at;halt();at=0;play.textContent='Play';if(was)say('Stopped.')});
+ const speed=()=>speeds.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rate));speed();
+ speeds.forEach(b=>b.addEventListener('click',()=>{rate=+b.dataset.r;speed();if(on)go()}));
+ S.getVoices();addEventListener('pagehide',halt);
+});
 // accounts: account.js talks to the page through this. It loads on the favourites page, and elsewhere only when signed in
 const ACCT=true;
 if(ACCT&&self===top){window.sas={store,favs,replace:l=>{store.set('favs',l.join(','));drawFavs()}};
