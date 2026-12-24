@@ -41,8 +41,21 @@
 <div class="fv" data-g="home-folder" hidden><a href="/home-folder/"><span class="mono"><span>Weekend overhaul No. 3</span></span><div><h3>The emergency folder</h3><p>One ring binder and four dividers, so nobody has to hunt for a policy number while the ceiling drips.</p></div><span class="eff"><span class="cups" data-n="3"></span>3 cups</span></a><button type="button">Remove<span class="vh"> The emergency folder</span></button></div>
 <div class="fv" data-g="awake-at-3am" hidden><a href="/awake-at-3am/"><span class="mono"><span>Fault finding No. 4</span></span><div><h3>Awake at 3am?</h3><p>Slow breathing and slow eye movements, for a brain that hasn’t noticed it’s retired.</p></div><span class="eff"><span class="cups" data-n="1"></span>1 cup, decaf</span></a><button type="button">Remove<span class="vh"> Awake at 3am?</span></button></div>
 </div>
-
-<p class="note" id="device-note" style="margin-top:28px">Favourites are kept on this device, in this browser. They won’t show on your other devices, and your browser may clear them if you haven’t visited for a while.</p>
+<!--ACCT--><section class="box acct" id="acct" hidden aria-label="Your account">
+<div id="acct-out"><h2 id="acct-title">Register</h2>
+<p>Registering is free. It keeps your favourites safe and shows them on any phone, tablet or computer you sign in on. You don’t need it to read the guides.</p>
+<form id="acct-form" novalidate>
+<label for="acct-mail">Email address</label><input id="acct-mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false">
+<label for="acct-pass">Password</label><input id="acct-pass" type="password" autocapitalize="none" spellcheck="false" aria-describedby="acct-hint">
+<p id="acct-hint" class="note">At least 8 characters. Three words you’ll remember works well. Don’t reuse your email or bank password.</p>
+<label class="chk"><input id="acct-show" type="checkbox"> Show the password</label>
+<p id="acct-terms" class="note">We’ll only use your email address to run your account. <a href="/about/">How we look after your details</a>.</p>
+<div class="print"><button type="submit" id="acct-go">Register</button><button type="button" id="acct-swap" class="plain">Already registered? Sign in</button><button type="button" id="acct-forgot" class="plain">Forgotten your password?</button></div></form></div>
+<div id="acct-in" hidden><h2>Your account</h2><p>Signed in as <b id="acct-email"></b>. Your favourites will show on any device you sign in on.</p>
+<div class="print"><button type="button" id="acct-signout">Sign out</button><button type="button" id="acct-del" class="plain">Delete my account</button></div>
+<form id="acct-delete" hidden novalidate><p style="margin-top:1em"><b>This deletes your account and the favourites in it, for good.</b> Type your password to go ahead.</p><label for="acct-delpass">Password</label><input id="acct-delpass" type="password" autocomplete="current-password"><div class="print"><button type="submit">Delete it for good</button><button type="button" id="acct-keep" class="plain">Keep my account</button></div></form></div>
+<p id="acct-note" class="saved" role="status"></p></section><!--/ACCT-->
+<p class="note" id="device-note" style="margin-top:28px">Favourites are kept on this device, in this browser. They won’t show on your other devices<!--ACCT--> unless you register<!--/ACCT-->, and your browser may clear them if you haven’t visited for a while.</p>
 </div></div></article>
 </main>
 

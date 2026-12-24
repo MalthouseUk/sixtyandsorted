@@ -59,7 +59,7 @@ $$('.view').forEach(v=>{
   d.append(f,m);box.append(d)})});
 drawFavs();
 // accounts: account.js talks to the page through this. It loads on the favourites page, and elsewhere only when signed in
-const ACCT=false;
+const ACCT=true;
 if(ACCT&&self===top){window.sas={store,favs,replace:l=>{store.set('favs',l.join(','));drawFavs()}};
  if(document.getElementById('acct')||store.get('acct')==='1'){const t=document.createElement('script');t.src='/account.js';document.head.append(t)}}
 addEventListener('afterprint',()=>root.classList.remove('only'));
