@@ -58,6 +58,8 @@ button,.btn{font:700 1rem/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-hei
 [hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .guides .fv{padding:0;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.fv>a{flex:1;width:100%}
 .saved{flex-basis:100%;margin:0;font-weight:700}.saved:empty{display:none}
+.acct{max-width:640px;margin-top:32px}.acct label{display:block;font-weight:700;margin:14px 0 4px}.acct input:not([type=checkbox]){width:100%;font:inherit;min-height:50px;padding:8px 12px;border:3px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy)}
+.acct .chk{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;font-weight:400}.chk input{width:26px;height:26px;accent-color:var(--teal)}.acct .note{margin:8px 0 4px}.acct .plain{background:none}.acct .plain:hover{background:var(--cream)}button:disabled{opacity:.55}#acct-note{margin-top:16px}#acct-email{overflow-wrap:anywhere}
 /* guide pages */
 .gh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .gh h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.15em 0 .35em}
