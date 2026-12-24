@@ -71,7 +71,7 @@ if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forE
  const script=()=>{
   const B='h1,h2,h3,p,li,dt,dd,.tip,.lead',out=[];
   $$('.gh h1,.gh .lead,.gh .eff>span:last-child,.body>section:not(.shs):not(.src):not(.aloud) :is('+B+')',v).forEach(e=>{
-   if(e.querySelector(B)||e.closest('.toc,.next,.print'))return;
+   if(e.querySelector(B)||e.closest('.toc,.next,.print,.rec,.rel'))return;
    const c=e.cloneNode(true);$$('br',c).forEach(b=>b.replaceWith(' '));
    const li=/^H[23]$/.test(e.tagName)&&e.parentNode.matches('.steps>li')?e.parentNode:null;
    const t=(li?[...li.parentNode.children].indexOf(li)+1+'. ':'')+plain(c.textContent);
