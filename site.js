@@ -23,7 +23,7 @@ const eye=k=>{
 };
 $$('[data-eye]').forEach(e=>e.innerHTML=eye(e.dataset.eye));
 // ticks and text size are remembered on this device only
-$$('.ticks input').forEach(i=>{i.checked=store.get(i.id)==='1';i.addEventListener('change',()=>store.set(i.id,i.checked?'1':'0'))});
+$$('.sheet input').forEach(i=>{i.checked=store.get(i.id)==='1';i.addEventListener('change',()=>store.set(i.id,i.checked?'1':'0'))});
 const size=document.getElementById('size');
 const big=v=>{root.classList.toggle('big',v);size.setAttribute('aria-pressed',v);size.textContent=v?'Smaller text':'Bigger text'};
 big(store.get('big')==='1');
@@ -56,7 +56,10 @@ $$('.view').forEach(v=>{
   f.className='f';f.dataset.fav=g;m.className='saved';m.setAttribute('role','status');
   f.addEventListener('click',()=>{const on=!favs().includes(g),ok=setFav(g,on);
    m.textContent=!ok?'Sorry, this browser won’t let us save favourites.':on?'Saved. Find it under Favourites at the top of any page.':'Removed from your favourites.'});
-  d.append(f,m);const s=i&&box.querySelector('.sheet');s?s.before(d):box.append(d)})});
+  d.append(f);const boxes=$$('.sheet input',sh);
+  if(i&&boxes.length){const z=document.createElement('button');z.type='button';z.className='lnk';z.textContent='Reset ticks';
+   z.addEventListener('click',()=>{boxes.forEach(x=>{x.checked=false;store.set(x.id,'0')});m.textContent='All ticks cleared.'});d.firstChild.after(z)}
+  d.append(m);const s=i&&box.querySelector('.sheet');s?s.before(d):box.append(d)})});
 drawFavs();
 // search, all on the reader's own device: nothing typed is sent anywhere
 const find=document.getElementById('find');
