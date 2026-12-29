@@ -66,9 +66,9 @@ const find=document.getElementById('find');
 if(find&&location.protocol!=='file:'){find.hidden=false;
  const q=document.getElementById('q'),out=document.getElementById('found'),hits=document.getElementById('hits');let data;
  const load=()=>data=data||fetch('/search.json').then(r=>r.json()).catch(()=>{data=null;return[]});
- const SKIP=new Set('a an and are at be by can do for from get help how i in is it me my of on or the to up what when who with your you need guide about im ive much'.split(' '));
+ const SKIP=new Set('a an and are at be by can do for from get help how i in is it me my of on or the to up what when who with your you need guide about im ive much over someone'.split(' '));
  const words=t=>t.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/).filter(Boolean);
- const stem=w=>w.length>4?w.replace(/(ies|ing|ers|ed|es|s|y)$/,''):w.replace(/s$/,'');
+ const stem=w=>w.length>5?w.replace(/(ies|ing|ers|ed|es|s|y)$/,''):w.replace(/s$/,'');
  // how many letters differ, counting a swapped pair as one slip
  const slips=(a,b)=>{const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
@@ -76,7 +76,7 @@ if(find&&location.protocol!=='file:'){find.hidden=false;
  const near=(t,l)=>{let s=0;for(const w of l){if(w===t||stem(w)===stem(t))return 1;if(t.length>2&&w.startsWith(t))s=Math.max(s,.8);else if(t.length>3&&w.length>3&&w[0]===t[0]&&slips(t,w)<=(t.length>7?2:1))s=Math.max(s,.6)}return s};
  const look=async()=>{const all=words(q.value),keep=all.filter(w=>!SKIP.has(w)),t=keep.length?keep:all,g=await load();
   if(!t.length||t.join('').length<2){out.textContent='';hits.replaceChildren();return}
-  let l=g.map(x=>({x,s:t.reduce((n,w)=>n+Math.max(near(w,x.key)*3,x.body.some(b=>b===w||stem(b)===stem(w))?1:0),0)})).filter(e=>e.s).sort((a,b)=>b.s-a.s);
+  let l=g.map(x=>({x,s:t.reduce((n,w)=>n+near(w,x.head)*2+Math.max(near(w,x.key)*3,x.body.some(b=>b===w||stem(b)===stem(w))?1:0),0)})).filter(e=>e.s).sort((a,b)=>b.s-a.s);
   l=l.filter(e=>e.s>=l[0].s*.5).slice(0,5);
   out.textContent=l.length?(l.length===1?'1 guide might help:':l.length+' guides might help:'):'Nothing on that yet. Try one plain word, or look through the sections below.';
   hits.replaceChildren(...l.map(({x})=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b');a.href=x.url;b.textContent=x.title;a.append(b,x.blurb);li.append(a);return li}))};
@@ -90,7 +90,7 @@ if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forE
  const [play,pause,stop]=$$('div:not(.speed) button',bar),speeds=$$('.speed button',bar),say=t=>bar.querySelector('p').textContent=t;
  // phone numbers are read digit by digit, and 3am as "3 AM"
  const digits=n=>n.split(' ').map(g=>g.split('').join(' ')).join(', ');
- const plain=t=>t.replace(/\s+/g,' ').trim().replace(/\+(44(?: \d{2,4}){2,3})\b/g,(m,a)=>'plus '+digits(a)).replace(/\b0\d{2,4}(?: \d{2,4}){1,2}\b/g,digits).replace(/(^|[^£\d.,])(7726|85095|159|999|10[15]|11[129])(?![\d%]|[.,]\d)/g,(m,a,n)=>a+digits(n)).replace(/(\d)(am|pm)\b/g,(m,a,b)=>a+' '+b.toUpperCase());
+ const plain=t=>t.replace(/\s+/g,' ').trim().replace(/\+(44(?: \d{2,4}){2,3})\b/g,(m,a)=>'plus '+digits(a)).replace(/\b0\d{2,4}(?: \d{2,4}){1,2}\b/g,digits).replace(/(^|[^£\d.,])(7726|85095|60599|116 123|147[12]|157[12]|159|999|10[15]|11[129])(?![\d%]|[.,]\d)/g,(m,a,n)=>a+digits(n)).replace(/(\d)(am|pm)\b/g,(m,a,b)=>a+' '+b.toUpperCase());
  const script=()=>{
   const B='h1,h2,h3,p,li,dt,dd,.tip,.lead',out=[];
   $$('.gh h1,.gh .lead,.gh .eff>span:last-child,.body>section:not(.shs):not(.src):not(.aloud) :is('+B+')',v).forEach(e=>{
