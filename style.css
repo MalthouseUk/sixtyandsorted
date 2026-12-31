@@ -244,3 +244,13 @@ ol+.call,dl+.call,ul+.call,p+.call{margin-top:14px}.eyes>div{border:0;border-rad
 .tfind .res p:not(:empty){margin:0}.tfind .res li a{border:0;border-radius:12px;padding:12px 14px;line-height:1.4;color:var(--navy)}.tfind .res li a:hover{box-shadow:0 0 0 3px var(--navy)}
 @media(max-width:960px){.tfind{order:3;flex:1 0 100%;max-width:none;margin:6px 0 4px}}
 @media print{.tfind{display:none}}
+
+/* share buttons and the Watch page */
+.shb{display:inline-flex;align-items:center;gap:9px}.sv{width:26px;height:26px;flex:none}.gh .print .shb::before{content:none}.must .print button.shb:not(.f){background:var(--paper);color:var(--navy)}.must .print button.shb:not(.f):hover,.reels .shb:hover{background:#fff;color:var(--navy);box-shadow:0 0 0 3px var(--navy)}
+.shp{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding:14px;background:var(--paper);border:3px solid var(--navy);border-radius:16px;max-width:520px}.shp[hidden]{display:none}.shp .btn,.shp button{flex:1 1 6.2rem;justify-content:center;text-align:center;background:#fff;color:var(--navy);display:flex;align-items:center}.shp .btn:hover,.shp button:hover{background:var(--must)}.shp p{flex-basis:100%;margin:0;overflow-wrap:anywhere}.shp p:empty{display:none}
+.reels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:26px}.reels li{background:var(--paper);border-radius:20px;padding:14px;box-shadow:0 2px 0 #1F2F4F22;scroll-margin-top:16px}
+.reels video{display:block;width:100%;aspect-ratio:9/16;border-radius:12px;background:var(--navy);object-fit:cover}.reels li>div{padding:16px 6px 6px}.reels .mono{color:var(--terr);font-size:.9rem}.reels h2{font-size:1.35rem;margin:.1em 0 .3em}.reels p{margin:0}.reels .print{margin-top:14px}.reels .shb{background:var(--must)}.reels .gd{margin-top:12px;font-weight:700}
+.reels.one{display:block;max-width:400px}.reels h1{font-size:1.7rem;margin:.1em 0 .3em}
+.film{background:var(--soft-m)}.film .in{display:flex;align-items:center;gap:clamp(20px,5vw,56px)}.film .still{flex:none;width:clamp(120px,24vw,210px)}.film img{display:block;width:100%;height:auto;border:4px solid var(--navy);border-radius:18px}.film .mono{color:var(--terr)}.film h2{margin:.1em 0 .3em}
+@media(max-width:700px){.reels{max-width:420px;margin-inline:auto}}
+@media print{.shp,.shb{display:none!important}}

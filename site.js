@@ -135,3 +135,17 @@ if(ACCT&&self===top){window.sas={store,favs,replace:l=>{store.set('favs',l.join(
  if(document.getElementById('acct')||store.get('acct')==='1'){const t=document.createElement('script');t.src='/account.js';document.head.append(t)}}
 addEventListener('afterprint',()=>root.classList.remove('only'));
 }
+
+// share buttons. A phone opens its own share menu; anything else gets a short list
+{const svg='<svg class="sv" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1F2F4F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M15 24 35 12M15 24l20 12" stroke-width="4"/><circle cx="13" cy="24" r="7" fill="#1F6F6B"/><circle cx="36" cy="11" r="6" fill="#E0A52B"/><circle cx="36" cy="37" r="6" fill="#B9482A"/></g></svg>',$$=(s,e=document)=>[...e.querySelectorAll(s)],link=(t,h,x)=>{const a=document.createElement('a');a.className='btn';a.textContent=t;a.href=h;if(x){a.target='_blank';a.rel='noopener'}return a};
+ const wire=b=>{const {u,t,m}=b.dataset,box=document.createElement('div'),say=document.createElement('p'),copy=document.createElement('button'),E=encodeURIComponent;
+  box.className='shp';box.hidden=true;box.setAttribute('role','group');box.setAttribute('aria-label','Ways to share');say.setAttribute('role','status');
+  copy.type='button';copy.textContent='Copy the link';
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(u);say.textContent='Copied. Now paste it wherever you like.'}catch(e){say.textContent='Here it is to copy: '+u}});
+  box.append(link('WhatsApp','https://wa.me/?text='+E(m+': '+u),1),link('Email','mailto:?subject='+E(t)+'&body='+E(m+': '+u)),link('Facebook','https://www.facebook.com/sharer/sharer.php?u='+E(u),1),copy,say);
+  b.parentNode.after(box);b.setAttribute('aria-expanded','false');
+  const list=()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden)};
+  b.addEventListener('click',()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:t,text:m,url:u}).catch(e=>{if(e.name!=='AbortError')list()});else list()})};
+ $$('.view').forEach(v=>{const p=v.querySelector('.gh .print'),h=v.querySelector('h1');if(!p||!v.querySelector('.shs'))return;const b=document.createElement('button');
+  b.type='button';b.className='shb';b.innerHTML=svg+'Share this guide';b.dataset.u='https://sixtyandsorted.com/'+v.id.slice(2)+'/';b.dataset.t=h.textContent;b.dataset.m=h.textContent+', a free guide from Sixty and Sorted';p.querySelector('.saved').before(b)});
+ $$('.shb').forEach(wire)}
