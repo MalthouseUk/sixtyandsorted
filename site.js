@@ -63,7 +63,7 @@ $$('.view').forEach(v=>{
 drawFavs();
 // search, all on the reader's own device: nothing typed is sent anywhere
 const find=document.getElementById('find');
-if(find&&location.protocol!=='file:'){find.hidden=false;
+if(find&&location.protocol!=='file:'){find.hidden=false;const top=find.classList.contains('tfind');
  const q=document.getElementById('q'),out=document.getElementById('found'),hits=document.getElementById('hits');let data;
  const load=()=>data=data||fetch('/search.json').then(r=>r.json()).catch(()=>{data=null;return[]});
  const SKIP=new Set('a an and are at be by can do for from get help how i in is it me my of on or the to up what when who with your you need guide about im ive much over someone'.split(' '));
@@ -78,9 +78,14 @@ if(find&&location.protocol!=='file:'){find.hidden=false;
   if(!t.length||t.join('').length<2){out.textContent='';hits.replaceChildren();return}
   let l=g.map(x=>({x,s:t.reduce((n,w)=>n+near(w,x.head)*2+Math.max(near(w,x.key)*3,x.body.some(b=>b===w||stem(b)===stem(w))?1:0),0)})).filter(e=>e.s).sort((a,b)=>b.s-a.s);
   l=l.filter(e=>e.s>=l[0].s*.5).slice(0,5);
-  out.textContent=l.length?(l.length===1?'1 guide might help:':l.length+' guides might help:'):'Nothing on that yet. Try one plain word, or look through the sections below.';
+  out.textContent=l.length?(l.length===1?'1 guide might help:':l.length+' guides might help:'):'Nothing on that yet. Try one plain word, or '+(top?'choose Guides at the top of the page.':'look through the sections below.');
   hits.replaceChildren(...l.map(({x})=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b');a.href=x.url;b.textContent=x.title;a.append(b,x.blurb);li.append(a);return li}))};
- q.addEventListener('focus',load);q.addEventListener('input',look);find.addEventListener('submit',e=>{e.preventDefault();look()})}
+ q.addEventListener('focus',load);q.addEventListener('input',look);find.addEventListener('submit',e=>{e.preventDefault();look()})
+ if(top){const shut=()=>{out.textContent='';hits.replaceChildren()};
+  find.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();q.focus()}});
+  document.addEventListener('click',e=>{if(!find.contains(e.target))shut()});
+  find.addEventListener('focusout',e=>{if(e.relatedTarget&&!find.contains(e.relatedTarget))shut()});
+  q.addEventListener('focus',()=>{if(q.value&&!hits.children.length)look()})}}
 // read aloud, using the voices built into the reader's own phone or computer. Left out where the browser has none
 if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forEach(v=>{
  if(!v.querySelector('.shs'))return;

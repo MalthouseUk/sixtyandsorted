@@ -234,3 +234,13 @@ ol+.call,dl+.call,ul+.call,p+.call{margin-top:14px}.eyes>div{border:0;border-rad
 .steps.pic h2,.steps.pic h3{overflow-wrap:anywhere}
 .sheet .tip,.sheet .warn{padding:16px 20px;border-radius:10px}.sheet .warn{padding:20px 24px}
 @media print{.sheet .tip,.sheet .warn{border-radius:10px}}
+@media screen and (max-width:400px){.ring .num{font-size:min(1.8rem,8.4vw);white-space:normal}.glance li *,.gh h1,.body h2,.body h3,.body b,.body a,.body p,.body li,.body dt,.body dd,.body span{overflow-wrap:anywhere}.sheet td,.sheet th{overflow-wrap:anywhere;padding-inline:4px}}
+
+/* search in the header */
+.top .in{position:relative}.tfind{position:relative;flex:1 1 300px;max-width:440px;margin:0;padding:0;border:0;background:none;color:var(--navy)}
+.tfind div:first-of-type{flex-wrap:nowrap;gap:0}.tfind input{flex:1 1 0;min-width:0;min-height:48px;border:2px solid var(--cream);border-right:0;border-radius:12px 0 0 12px;padding:6px 14px}.tfind input::placeholder{color:#4d566a;opacity:1}
+.tfind button{min-height:48px;border:2px solid var(--cream);border-radius:0 12px 12px 0;background:var(--teal);color:#fff;padding:6px 16px}.tfind button:hover{background:var(--must);color:var(--navy)}
+.tfind .res{display:block;position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;min-width:min(440px,100%);background:var(--cream);border:3px solid var(--navy);border-radius:16px;box-shadow:0 10px 26px #1F2F4F55;padding:14px}.tfind .res:not(:has(p:not(:empty))){display:none}
+.tfind .res p:not(:empty){margin:0}.tfind .res li a{border:0;border-radius:12px;padding:12px 14px;line-height:1.4;color:var(--navy)}.tfind .res li a:hover{box-shadow:0 0 0 3px var(--navy)}
+@media(max-width:960px){.tfind{order:3;flex:1 0 100%;max-width:none;margin:6px 0 4px}}
+@media print{.tfind{display:none}}
