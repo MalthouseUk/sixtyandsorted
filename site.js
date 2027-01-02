@@ -50,7 +50,7 @@ $$('.view').forEach(v=>{
    const b=document.createElement('button'),a=document.createElement('a');
    b.id='print-'+sh.id+(i?'':'-top');b.textContent='Print the one-page sheet';
    b.addEventListener('click',()=>{tally('print');root.classList.add('only');print()});
-   a.className='btn';a.href='/sheets/'+g+'.pdf';a.textContent='Save it as a PDF';a.addEventListener('click',()=>tally('pdf'));
+   a.className='btn';a.href='/sheets/'+g+'.pdf';a.textContent=i?'Save it as a PDF':'Save as PDF';a.addEventListener('click',()=>tally('pdf'));
    d.append(b,a)}
   const f=document.createElement('button'),m=document.createElement('p');
   f.className='f';f.dataset.fav=g;m.className='saved';m.setAttribute('role','status');
@@ -74,9 +74,16 @@ if(find&&location.protocol!=='file:'){find.hidden=false;const top=find.classList
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
   return d[a.length][b.length]};
  const near=(t,l)=>{let s=0;for(const w of l){if(w===t||stem(w)===stem(t))return 1;if(t.length>2&&w.startsWith(t))s=Math.max(s,.8);else if(t.length>3&&w.length>3&&w[0]===t[0]&&slips(t,w)<=(t.length>7?2:1))s=Math.max(s,.6)}return s};
- const look=async()=>{const all=words(q.value),keep=all.filter(w=>!SKIP.has(w)),t=keep.length?keep:all,g=await load();
+ let vocab;
+ const known=w=>vocab.has(w)||vocab.has(stem(w));
+ const tidy=t=>{const o=[];for(let i=0;i<t.length;i++){const two=t[i]+(t[i+1]||'');if(t[i+1]&&known(two)){o.push(two);i++;continue}
+   if(!known(t[i]))for(let n=2;n<=t[i].length-3;n++){const a=t[i].slice(0,n),b=t[i].slice(n);if(!SKIP.has(a)&&!SKIP.has(b)&&vocab.has(a)&&vocab.has(b)){o.push(a,b);break}if(n===t[i].length-3)o.push(t[i])}
+   if(known(t[i])||t[i].length<5)o.push(t[i])}return o};
+ const look=async()=>{const g=await load();vocab=vocab&&vocab.size?vocab:new Set(g.flatMap(x=>[...x.head,...x.key]).flatMap(w=>[w,stem(w)]));
+  const all=words(q.value),keep=all.filter(w=>!SKIP.has(w)),t=tidy(keep.length?keep:all),hit=(w,l)=>t.length>1&&known(w)?+l.some(x=>x===w||stem(x)===stem(w)):near(w,l);
   if(!t.length||t.join('').length<2){out.textContent='';hits.replaceChildren();return}
-  let l=g.map(x=>({x,s:t.reduce((n,w)=>n+near(w,x.head)*2+Math.max(near(w,x.key)*3,x.body.some(b=>b===w||stem(b)===stem(w))?1:0),0)})).filter(e=>e.s).sort((a,b)=>b.s-a.s);
+  let l=g.map(x=>{let s=0,n=0;for(const w of t){const k=hit(w,x.head)*2+Math.max(hit(w,x.key)*3,x.body.some(b=>b===w||stem(b)===stem(w))?1:0);s+=k;n+=k>0}return {x,s,n}}).filter(e=>e.s);
+  const most=Math.max(0,...l.map(e=>e.n));l=l.filter(e=>e.n===most).sort((a,b)=>b.s-a.s);
   l=l.filter(e=>e.s>=l[0].s*.5).slice(0,5);
   out.textContent=l.length?(l.length===1?'1 guide might help:':l.length+' guides might help:'):'Nothing on that yet. Try one plain word, or '+(top?'choose Guides at the top of the page.':'look through the sections below.');
   hits.replaceChildren(...l.map(({x})=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b');a.href=x.url;b.textContent=x.title;a.append(b,x.blurb);li.append(a);return li}))};
@@ -98,7 +105,7 @@ if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forE
  const plain=t=>t.replace(/\s+/g,' ').trim().replace(/\+(44(?: \d{2,4}){2,3})\b/g,(m,a)=>'plus '+digits(a)).replace(/\b0\d{2,4}(?: \d{2,4}){1,2}\b/g,digits).replace(/(^|[^£\d.,])(7726|85095|60599|116 123|147[12]|157[12]|159|999|10[15]|11[129])(?![\d%]|[.,]\d)/g,(m,a,n)=>a+digits(n)).replace(/(\d)(am|pm)\b/g,(m,a,b)=>a+' '+b.toUpperCase());
  const script=()=>{
   const B='h1,h2,h3,p,li,dt,dd,.tip,.lead',out=[];
-  $$('.gh h1,.gh .lead,.gh .eff>span:last-child,.body>section:not(.shs):not(.src):not(.aloud) :is('+B+')',v).forEach(e=>{
+  $$('.gh h1,.gh .lead,.gh .eff>span:last-child,.body>section:not(.shs):not(.src):not(.aloud):not(.recap) :is('+B+')',v).forEach(e=>{
    if(e.querySelector(B)||e.closest('.toc,.next,.print,.rec,.rel,.share'))return;
    const c=e.cloneNode(true);$$('br',c).forEach(b=>b.replaceWith(' '));
    const li=/^H[23]$/.test(e.tagName)&&e.parentNode.matches('.steps>li')?e.parentNode:null;
@@ -122,7 +129,7 @@ if('speechSynthesis' in window&&window.SpeechSynthesisUtterance)$$('.view').forE
   clearTimeout(slow);slow=setTimeout(()=>{if(me===run)fail()},6000);
   S.speak(u)};
  const go=()=>{halt();on=true;say('Reading aloud.');next()};
- play.addEventListener('click',()=>{if(on)return;if(!at){lines=script();tally('listen')}play.textContent='Play';go()});
+ play.addEventListener('click',()=>{if(on)return;bar.classList.add('going');if(!at){lines=script();tally('listen')}play.textContent='Play';go()});
  pause.addEventListener('click',()=>{if(!on)return;halt();play.textContent='Carry on';say('Paused.')});
  stop.addEventListener('click',()=>{const was=on||at;halt();at=0;play.textContent='Play';if(was)say('Stopped.')});
  const speed=()=>speeds.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rate));speed();
@@ -148,4 +155,6 @@ addEventListener('afterprint',()=>root.classList.remove('only'));
   b.addEventListener('click',()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:t,text:m,url:u}).catch(e=>{if(e.name!=='AbortError')list()});else list()})};
  $$('.view').forEach(v=>{const p=v.querySelector('.gh .print'),h=v.querySelector('h1');if(!p||!v.querySelector('.shs'))return;const b=document.createElement('button');
   b.type='button';b.className='shb';b.innerHTML=svg+'Share this guide';b.dataset.u='https://sixtyandsorted.com/'+v.id.slice(2)+'/';b.dataset.t=h.textContent;b.dataset.m=h.textContent+', a free guide from Sixty and Sorted';p.querySelector('.saved').before(b)});
- $$('.shb').forEach(wire)}
+ $$('.shb').forEach(wire);
+ // films loop, so starting one stops the others
+ const V=$$('.reels video');V.forEach(v=>v.addEventListener('play',()=>V.forEach(o=>o!==v&&o.pause())))}
