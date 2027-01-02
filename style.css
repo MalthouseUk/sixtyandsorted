@@ -268,3 +268,17 @@ ol+.call,dl+.call,ul+.call,p+.call{margin-top:14px}.eyes>div{border:0;border-rad
  .aloud:not(.going) .speed,.aloud:not(.going) button+button,.aloud:not(.going) p{display:none}.aloud{padding:8px 8px 8px 16px;justify-content:space-between;margin-bottom:22px}.body>.aloud{margin-bottom:22px}
 }
 @media print{.recap{display:none!important}}
+
+/* A to Z */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.8em}.jump a{display:flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;border-radius:12px;background:var(--navy);color:var(--cream);font:1.1rem/1 "Archivo Black","Arial Black",sans-serif;text-decoration:none}.jump a:hover{background:var(--teal);color:#fff}
+.azl{columns:2;column-gap:34px}.azl section{break-inside:avoid;margin:0 0 1.6em;scroll-margin-top:14px}.azl h2{color:var(--terr);font-size:1.7rem;margin:0 0 .25em}.azl ul{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.azl li+li{border-top:2px dotted #1F2F4F55}.azl li a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;font-weight:700;line-height:1.3;color:var(--navy)}.azl li a:hover{background:var(--soft-m)}.azl .ic{width:34px;height:34px;flex:none}.azl span{min-width:0;overflow-wrap:break-word}
+.azp{margin:.9em 0 0}.azp a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(max-width:760px){.azl{columns:1}}
+@media(max-width:640px){.top nav a[href="/about/"]{display:none}}
+/* the plain title first, the fun label quieter and after it */
+.guides :is(.cards,.fv) a.g>div{display:flex;flex-direction:column}.guides :is(.cards,.fv) .mono{order:1;color:#56607a;font-size:.85rem;margin:8px 0 0}.guides .meta{order:0}
+.guides :is(.cards,.fv) a.g>div>*{min-width:0}
+article .gh>div:first-child{display:flex;flex-direction:column;align-items:flex-start}article .gh .mono{order:1;font-size:.95rem;margin:.9rem 0 0}article .gh .mono~*{order:0}article .gh :is(.print,.aloud){order:2}
+.az h1{margin:0 0 .3em}
+@media(max-width:760px){article .gh>div:first-child{display:block}article .gh .mono{font-size:.85rem;margin:0 14px 0 0}}
